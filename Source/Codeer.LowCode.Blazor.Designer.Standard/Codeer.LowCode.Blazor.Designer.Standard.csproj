@@ -11,8 +11,8 @@
 
         <!-- OSS / NuGet パッケージ (MIT)。 -->
         <PackageId>Codeer.LowCode.Blazor.Designer.Standard</PackageId>
-        <Version>0.8.33</Version>
-        <PackageReleaseNotes>Update the AI workspace docs for Claude Code.</PackageReleaseNotes>
+        <Version>0.8.34</Version>
+        <PackageReleaseNotes>Create DDL: data sources that do not support DDL (data source connectors) are rejected with a message.</PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <Company>Codeer Software</Company>

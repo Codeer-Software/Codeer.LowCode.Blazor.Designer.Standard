@@ -207,6 +207,10 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
             _ => throw new Exception($"Database type not supported: {dataSourceType}")
         };
 
+        /// <summary>DDL を作れる種別か (SQL の DB だけ。それ以外の種別で <see cref="CreateDDL"/> を呼ぶと例外)。</summary>
+        internal static bool SupportsDDL(DataSourceType dataSourceType) => dataSourceType is
+            DataSourceType.SQLite or DataSourceType.SQLServer or DataSourceType.PostgreSQL or DataSourceType.MySQL or DataSourceType.Oracle;
+
         static Dictionary<Type, string> TypeMapping(DataSourceType dataSourceType) => dataSourceType switch
         {
             DataSourceType.SQLite => SqliteTypeMapping,

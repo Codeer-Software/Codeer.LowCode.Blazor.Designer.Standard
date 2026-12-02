@@ -182,6 +182,13 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
                 return;
             }
 
+            //DB ではないデータソース (コネクターがつなぐ SaaS 等) に DDL は無い
+            if (!DbMapping.SupportsDDL(dataSource.DataSourceType))
+            {
+                env.ShowToast($"DDL is not supported for data source type: {dataSource.DataSourceType}", false);
+                return;
+            }
+
             var ddl = mod.CreateDDL(dataSource.DataSourceType, env.GetDbInfo(dataSource.Name));
 
             new DDLWindow
