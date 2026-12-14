@@ -1,6 +1,6 @@
 # Codeer.LowCode.Blazor.Designer.Standard
 
-The standard implementation for the **Codeer.LowCode.Blazor** Designer. It packages everything a designer application normally ships — project templates, tool menus, icon candidates, and an AI chat assistant — so the Visual Studio template output stays thin and updates arrive as a NuGet version bump instead of regenerated code.
+The standard implementation for the **Elaphos** (NuGet: `Codeer.LowCode.Blazor`) Designer. It packages everything a designer application normally ships — project templates, tool menus, icon candidates, and an AI chat assistant — so the Visual Studio template output stays thin and updates arrive as a NuGet version bump instead of regenerated code.
 
 Distributed as open source under the **MIT License**.
 

@@ -11,16 +11,17 @@
 
         <!-- OSS / NuGet パッケージ (MIT)。 -->
         <PackageId>Codeer.LowCode.Blazor.Designer.Standard</PackageId>
-        <Version>0.8.36</Version>
-        <PackageReleaseNotes>AI workspace: design changes (scripts and schema included) take effect by deploy without restarting the server.</PackageReleaseNotes>
+        <Version>0.9.0</Version>
+        <PackageIcon>IconNuget.png</PackageIcon>
+        <PackageReleaseNotes>Rebranded as Elaphos (package IDs and namespaces are unchanged). New logo in the project templates.</PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <Company>Codeer Software</Company>
         <Authors>Codeer Software</Authors>
-        <Title>Codeer.LowCode.Blazor.Designer.Standard</Title>
+        <Title>Elaphos Designer Standard</Title>
         <PackageProjectUrl>https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Designer.Standard</PackageProjectUrl>
-        <PackageTags>Blazor;LowCode;Codeer;Designer;AI</PackageTags>
-        <Description>Standard implementation for the Codeer.LowCode.Blazor Designer: project templates, tool menus (DDL generation, DB import, class generation, Excel cheat sheet, Selenium page objects), and an AI chat assistant (model-swappable via Microsoft.Extensions.AI IChatClient). Register everything with one call or pick features individually.</Description>
+        <PackageTags>Elaphos;Blazor;LowCode;Codeer;Designer;AI</PackageTags>
+        <Description>Standard implementation for the Elaphos Designer: project templates, tool menus (DDL generation, DB import, class generation, Excel cheat sheet, Selenium page objects), and an AI chat assistant (model-swappable via Microsoft.Extensions.AI IChatClient). Register everything with one call or pick features individually.</Description>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     </PropertyGroup>
 
@@ -83,4 +84,7 @@
         </ItemGroup>
     </Target>
 
+  <ItemGroup>
+    <None Include="..\..\IconNuget.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 </Project>

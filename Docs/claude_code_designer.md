@@ -1,10 +1,10 @@
 # Claude Code でデザインプロジェクトを編集する
 
-[Claude Code](https://docs.claude.com/ja/docs/claude-code/overview) は Anthropic が提供する CLI ベースの AI 開発支援ツールです。Codeer.LowCode.Blazor のデザインファイル（`*.mod.json` / `*.mod.cs` / `*.frm.json` / SQL / app.css 等）はすべてテキストベースのため、Claude Code から直接読み書きできます。
+[Claude Code](https://docs.claude.com/ja/docs/claude-code/overview) は Anthropic が提供する CLI ベースの AI 開発支援ツールです。Elaphos のデザインファイル（`*.mod.json` / `*.mod.cs` / `*.frm.json` / SQL / app.css 等）はすべてテキストベースのため、Claude Code から直接読み書きできます。
 
 「自然言語で指示 → モジュール／レイアウト／スクリプトを作成・編集」する流れで、デザイナでの操作と組み合わせて使うことを想定しています。
 
-Claude Code 用の **ワークスペース**（作業ルール `CLAUDE.md`・CLB のリファレンス一式・検証 CLI の許可設定・プロジェクト固有ルールの置き場 `Project.md`）は、**デザイナ（1.3.15 以降）が展開します**。ZIP のダウンロードや exe パスの手動設定は不要です。
+Claude Code 用の **ワークスペース**（作業ルール `CLAUDE.md`・Elaphos のリファレンス一式・検証 CLI の許可設定・プロジェクト固有ルールの置き場 `Project.md`）は、**デザイナ（1.3.15 以降）が展開します**。ZIP のダウンロードや exe パスの手動設定は不要です。
 
 ## 手順
 
@@ -32,7 +32,7 @@ Claude Code 用の **ワークスペース**（作業ルール `CLAUDE.md`・CLB
 C:\work\Test\                      ← ワークスペース（この中で Claude Code を起動する）
 ├── CLAUDE.md                      ← Claude Code が起動時に自動読み込み（作業ルール）
 ├── AGENTS.md                      ← Codex / GitHub Copilot の入口（作業ルールは CLAUDE.md を共通で使う）
-├── AIForDesigner\                 ← CLB のリファレンス一式（デザイナが丸ごと自動更新）
+├── AIForDesigner\                 ← Elaphos のリファレンス一式（デザイナが丸ごと自動更新）
 │   ├── CLAUDE.md                  ← 作り方の詳細指示書（規約・パターン集の索引）
 │   ├── Docs\                      ← 規約・パターン集
 │   ├── _field_catalog.md ほか     ← 自動生成リファレンス（仕様・全型のデフォルト JSON・サンプル）
@@ -57,7 +57,7 @@ C:\work\Test\                      ← ワークスペース（この中で Clau
 
 #### `AIForDesigner` フォルダについて
 
-`AIForDesigner` は、Claude Code が Codeer.LowCode.Blazor のデザインを正しく組み立てるための**リファレンス**一式です。CLB の規約・フィールド型・レイアウト・スクリプト・よくある間違い・業務アプリのパターン集・自動生成リファレンスをまとめており、Claude Code は作業前にこれを読み込みます。「使い方を教えて」「この機能はどう作る?」といった**質問にも、Claude Code はこのリファレンスをもとに答えられます**。中身はデザイナと同じバージョンに保たれます（デザイナや拡張ライブラリの更新をフックが検知して**丸ごと自動更新**。メニューの再実行でも可）。デザイナが毎回作り直すフォルダなので、ユーザーが直接編集したり、この中にファイルを置いたりしないでください。
+`AIForDesigner` は、Claude Code が Elaphos のデザインを正しく組み立てるための**リファレンス**一式です。Elaphos の規約・フィールド型・レイアウト・スクリプト・よくある間違い・業務アプリのパターン集・自動生成リファレンスをまとめており、Claude Code は作業前にこれを読み込みます。「使い方を教えて」「この機能はどう作る?」といった**質問にも、Claude Code はこのリファレンスをもとに答えられます**。中身はデザイナと同じバージョンに保たれます（デザイナや拡張ライブラリの更新をフックが検知して**丸ごと自動更新**。メニューの再実行でも可）。デザイナが毎回作り直すフォルダなので、ユーザーが直接編集したり、この中にファイルを置いたりしないでください。
 
 > Designer.Standard 0.8.25 までは `ClaudeCodeForDesigner` という名前でした。新しいデザイナでワークスペースを展開・更新（メニューの再実行、またはフックの自動更新）すると `AIForDesigner` に置き換わり、旧フォルダは自動で削除されます。CLI の `claude-workspace` も `ai-workspace` に名前が変わりました（旧名も引き続き使えます）。ホストのルートの `ClaudeCodeForDeveloper` も同時に `AIForDeveloper` になりました（テンプレートの最新化で置き換わります）。
 
@@ -159,7 +159,7 @@ claude
 
 ## 関連情報
 
-- [Codeer.LowCode.Blazor とは](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/introduction/what_is_lowcode.md)
+- [Elaphos とは](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/introduction/what_is_lowcode.md)
 - [デザイナ概要](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/designer/designer.md)
 - [AI 概要](https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual/blob/main/JP/ai/ai_overview.md)
 - [ワークスペースのソース (AIWorkspace)](../Source/Codeer.LowCode.Blazor.Designer.Standard/AIWorkspace)

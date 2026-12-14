@@ -1,7 +1,7 @@
 # 承認フローのワークフロー
 
 「**申請を書く → 上長や経理が承認する → 申請者に結果が返る**」という、業務アプリで非常によく登場するワークフロー。
-CLB では Extras の **`ApprovalFlowField`** で作る。申請書モジュールにフィールドを 1 つ置くと、申請・承認・却下・差し戻し・取り下げ・
+Elaphos では Extras の **`ApprovalFlowField`** で作る。申請書モジュールにフィールドを 1 つ置くと、申請・承認・却下・差し戻し・取り下げ・
 再申請・回覧確認と、ステッパー形式の進捗表示・コメント・履歴表示が付く。状態遷移はすべてサーバー (`/api/approval`) が検証する。
 自前で承認テーブルや状態遷移スクリプトを書かない (旧「承認フローテンプレート」方式のサンプルは廃止した)。
 
@@ -29,7 +29,7 @@ CLB では Extras の **`ApprovalFlowField`** で作る。申請書モジュー�
 | `ApprovalRoute` / `ApprovalRouteStep` / `ApprovalRouteStepMember` | `approval_routes` / `approval_route_steps` / `approval_route_step_members` | 経路マスタ (契約なしのただのモジュール。`ApprovalRoute.mod.cs` の `Load(routeName)` が経路を組み立てる) |
 | enum `ApprovalTargetModule` | ─ | 一覧の「申請種別」列でモジュール名を表示名に読み替える (メンバー名 = 申請書モジュール名) |
 
-## CLB ではこう作る
+## Elaphos ではこう作る
 
 ### 1. 承認モジュール群を生成する (手で作らない)
 

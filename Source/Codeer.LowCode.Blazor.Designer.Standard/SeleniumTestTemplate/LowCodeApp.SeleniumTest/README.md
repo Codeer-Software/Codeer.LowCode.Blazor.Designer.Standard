@@ -1,6 +1,6 @@
 # LowCodeApp.SeleniumTest
 
-Codeer.LowCode.Blazor アプリの Selenium (NUnit) テストプロジェクト。デザイナの `selenium-test-init` サブコマンド
+Elaphos アプリの Selenium (NUnit) テストプロジェクト。デザイナの `selenium-test-init` サブコマンド
 (または Codeer.LowCode.Blazor.Starter) が生成した雛形。**中身は自由に書き換えてよい**。
 
 | ファイル | 役割 |

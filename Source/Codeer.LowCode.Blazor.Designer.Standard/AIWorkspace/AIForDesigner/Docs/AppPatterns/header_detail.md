@@ -32,11 +32,11 @@ orders                     order_details
 
 > **明細表は `ListField` を使う。`DetailListField` ではない (致命的な誤りやすさ)。** 名前が「明細」っぽいのは `DetailListField` だが、用途は逆。日付・科目・金額… を**列の揃った表**で並べる一般的な明細は `ListField`。詳しくは下の「使い分け」と [CommonMistakes #53](../CommonMistakes.md) を必ず読む。
 
-## CLB ではこう作る
+## Elaphos ではこう作る
 
 - 親 (`Order`) の Detail Layout に **`ListField`** を置く。`SearchCondition.Condition` に `FieldVariableMatchCondition` (`SearchTargetVariable: "OrderId.Value"` = 子FK / `Variable: "Id.Value"` = 親PK / `Comparison: "Equal"`) を書いて子を逆引き。明細の**列定義は子モジュール (`OrderDetail`) 側の `ListLayouts[""].Elements`** に書く (親ではない)
-- 子 (`OrderDetail`) の親 FK は **`IdFieldDesign`** (`IsManualInput: false`、DbColumn=`order_id`)。CLB が親保存時に親 Id を自動でセットする。`NumberField` は不可 ([CommonMistakes #23](../CommonMistakes.md))。候補から選ばせたい設計なら `LinkField` でもよいが、ヘッダ＋明細の正典は `IdField`
-- 親の Submit で **子の Add/Update/Delete を 1 トランザクションでまとめて保存** (CLB が自動処理)
+- 子 (`OrderDetail`) の親 FK は **`IdFieldDesign`** (`IsManualInput: false`、DbColumn=`order_id`)。Elaphos が親保存時に親 Id を自動でセットする。`NumberField` は不可 ([CommonMistakes #23](../CommonMistakes.md))。候補から選ばせたい設計なら `LinkField` でもよいが、ヘッダ＋明細の正典は `IdField`
+- 親の Submit で **子の Add/Update/Delete を 1 トランザクションでまとめて保存** (Elaphos が自動処理)
 
 ### `ListField` と `DetailListField` の使い分け (明細でここを間違えない)
 

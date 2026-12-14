@@ -56,7 +56,9 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
         const string OldFrameworkDirName = "ClaudeCodeForDesigner";
         const string StampFileName = "_ai_refresh.stamp";
         // ワークスペース規約 (zip の CLAUDE.md) の 1 行目。展開先の CLAUDE.md がこれで始まらなければ「別の所有者 (ホストソリューション等) の CLAUDE.md」と判断して保持する
-        const string WorkspaceClaudeMdMarker = "# Codeer.LowCode.Blazor デザインワークスペース";
+        const string WorkspaceClaudeMdMarker = "# Elaphos デザインワークスペース";
+        // 製品名変更前 (Codeer.LowCode.Blazor) に展開したワークスペースの 1 行目。これも自分の規約として上書き対象にする
+        const string LegacyWorkspaceClaudeMdMarker = "# Codeer.LowCode.Blazor デザインワークスペース";
         const string WorkspaceRulesFileName = "WorkspaceRules.md";
 
         /// <summary>headless CLI に ai-workspace verb (と旧名 claude-workspace) を登録する (base.OnStartup 前に呼ぶ)。</summary>
@@ -284,7 +286,9 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
             {
                 using var reader = new StreamReader(path, Encoding.UTF8);
                 var first = reader.ReadLine();
-                return first != null && first.TrimStart('﻿').Trim() == WorkspaceClaudeMdMarker;
+                if (first == null) return false;
+                var head = first.TrimStart('﻿').Trim();
+                return head == WorkspaceClaudeMdMarker || head == LegacyWorkspaceClaudeMdMarker;
             }
             catch
             {

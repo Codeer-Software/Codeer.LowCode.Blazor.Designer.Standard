@@ -21,7 +21,7 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
         const string ResourcePrefix = "Codeer.LowCode.Blazor.Designer.Standard.Templates.";
         const string LocalDataDir = @"C:\Codeer.LowCode.Blazor.Local\Data";
 
-        // EmptyNoAuth 以外のテンプレートは Cookie 認証ホスト (Codeer.LowCode.Blazor.Starter / VS テンプレート "Codeer.LowCode.Blazor") で動く前提:
+        // EmptyNoAuth 以外のテンプレートは Cookie 認証ホスト (Codeer.LowCode.Blazor.Starter / VS テンプレート "Elaphos") で動く前提:
         // AppUser モジュール + app_users テーブル (初期ユーザー admin/admin) を含む。
         // EmptyNoAuth はログインの無いデスクトップホスト (WPF / WinForms) 向けで、AppUser を持たず CurrentUserModuleDesignName も空。
 
@@ -38,12 +38,12 @@ namespace Codeer.LowCode.Blazor.Designer.Standard
         public static ProjectCatalogEntry GettingStarted() => Make(
             "GettingStarted", "GettingStartedTemplate.bin", "sqlite_sample_v3.db",
             "入門サンプル",
-            "Codeer.LowCode.Blazor を初めて触る方向けの入門用サンプル。著者管理・書籍登録などの最小限の業務画面を一通り含み、デザイナの基本操作を覚えるのに使えます。初期ユーザーは admin/admin。");
+            "Elaphos を初めて触る方向けの入門用サンプル。著者管理・書籍登録などの最小限の業務画面を一通り含み、デザイナの基本操作を覚えるのに使えます。初期ユーザーは admin/admin。");
 
         public static ProjectCatalogEntry PatternShowcase() => Make(
             "PatternShowcase", "PatternShowcaseTemplate.bin", "sqlite_patterns_v8.db",
             "標準パターン集",
-            "Codeer.LowCode.Blazor で実現できる標準パターンを集めたサンプル集 (データ操作 / 検索 / リスト / 一覧 / ダイアログ / レイアウト / 入力UX / 出力 / 別フレーム / 認証・権限 / 承認フロー など 60 種以上)。各機能の実装例として参考にしてください。初期ユーザー: admin/admin、alice/test、bob/test、carol/test、dave/test。");
+            "Elaphos で実現できる標準パターンを集めたサンプル集 (データ操作 / 検索 / リスト / 一覧 / ダイアログ / レイアウト / 入力UX / 出力 / 別フレーム / 認証・権限 / 承認フロー など 60 種以上)。各機能の実装例として参考にしてください。初期ユーザー: admin/admin、alice/test、bob/test、carol/test、dave/test。");
 
         public static ProjectCatalogEntry InventoryManagement() => Make(
             "InventoryManagement", "InventoryManagementTemplate.bin", "inventory_v4.db",

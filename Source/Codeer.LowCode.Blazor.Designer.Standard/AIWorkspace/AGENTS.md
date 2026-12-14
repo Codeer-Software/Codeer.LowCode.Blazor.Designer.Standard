@@ -1,12 +1,12 @@
-# Codeer.LowCode.Blazor デザインワークスペース
+# Elaphos デザインワークスペース
 
-このフォルダで Codex / GitHub Copilot を使い、Codeer.LowCode.Blazor のデザインファイル（JSON / C# スクリプト / SQL / CSS）を編集する。
+このフォルダで Codex / GitHub Copilot を使い、Elaphos のデザインファイル（JSON / C# スクリプト / SQL / CSS）を編集する。
 
 ## まず CLAUDE.md を読む
 
 **規約の本体は同じフォルダの `CLAUDE.md`。着手前に全文を読み、それに従う**（名前は Claude だが、どのエージェントにも共通の規約。
 `AIForDesigner/` の文書も同じ）。末尾の「Claude Code 固有」の節だけは読み飛ばし、代わりにこのファイルに従う。
-このフォルダの `CLAUDE.md` が 1 行目が `# Codeer.LowCode.Blazor デザインワークスペース` でない別のもの（ホストソリューションの説明）なら、
+このフォルダの `CLAUDE.md` が 1 行目が `# Elaphos デザインワークスペース`（旧版は `# Codeer.LowCode.Blazor デザインワークスペース`）でない別のもの（ホストソリューションの説明）なら、
 規約の本体は `AIForDesigner/WorkspaceRules.md`（中身は同じ）。
 
 ## Codex

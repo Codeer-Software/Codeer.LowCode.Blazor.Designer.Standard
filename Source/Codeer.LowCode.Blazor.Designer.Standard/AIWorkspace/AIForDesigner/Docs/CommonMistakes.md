@@ -846,7 +846,7 @@ CREATE TABLE customer (
 
 **症状:** モジュール JSON を読み込んだ瞬間に `JsonException: Type ... is not a valid FieldDesignBase type.` で読み込みが失敗し、デザイナのモジュール一覧から消える。サイドバーリンクからも辿れなくなる。
 
-**原因:** 「作成者」「更新日時」「画像」「ネスト Module」のような“ありそうな” 名前のクラスを推測で書いてしまうが、CLB に実在しない。実在クラスは `Source/Codeer.LowCode.Blazor/Repository/Design/*FieldDesign.cs` を grep して確認するか、[Fields/](Fields/) ディレクトリの個別 `.md` を参照すること。
+**原因:** 「作成者」「更新日時」「画像」「ネスト Module」のような“ありそうな” 名前のクラスを推測で書いてしまうが、Elaphos に実在しない。実在クラスは `Source/Codeer.LowCode.Blazor/Repository/Design/*FieldDesign.cs` を grep して確認するか、[Fields/](Fields/) ディレクトリの個別 `.md` を参照すること。
 
 **実在しない名前と置き換え先 (代表例):**
 
@@ -1019,7 +1019,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **症状:** 親モジュールの ListField から行クリックで子モジュールの詳細に遷移しようとすると、URL は変わるが画面が真っ白で何も表示されない。あるいはダイアログ用モジュールを `ShowDialog` で開いても出ない。
 
-**原因:** PageFrame の `Left.Links` (サイドバー) にも `OtherPageModuleDesigns` (その他のページ) にも未登録のモジュールは、CLB がレンダリングしない。サイドバーには出したくないけど詳細遷移先・ダイアログ先として使うモジュールは、**`OtherPageModuleDesigns` に登録**が必要。
+**原因:** PageFrame の `Left.Links` (サイドバー) にも `OtherPageModuleDesigns` (その他のページ) にも未登録のモジュールは、Elaphos がレンダリングしない。サイドバーには出したくないけど詳細遷移先・ダイアログ先として使うモジュールは、**`OtherPageModuleDesigns` に登録**が必要。
 
 **該当するモジュール:**
 - ヘッダ-詳細パターンの **子テーブル** (例: `OrderDetail`, `Phase`, `Task`)
@@ -1074,7 +1074,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **症状:** 一覧ページを開くと `モジュール名が一致しません` の `LowCodeException` が出て真っ白になる。スタックトレースは `ListField.SetAdditionalConditionAsync` → `SearchField.InvokeOnSearchAsync` → `Module.InitializeDataAsync` 経由。
 
-**原因:** モジュールの `SearchLayouts` が `{}` (空辞書) のときに発生する。CLB ランタイムは `GetSearchCondition()` で `moduleDesign.SearchLayouts.TryGetValue(layoutName, out var sl)` し、見つからない場合 **空の `SearchCondition` (`ModuleName: ""`)** を返す。この後 `ListField.SetAdditionalConditionAsync` で `condition.ModuleName != ModuleName` で例外。
+**原因:** モジュールの `SearchLayouts` が `{}` (空辞書) のときに発生する。Elaphos のランタイムは `GetSearchCondition()` で `moduleDesign.SearchLayouts.TryGetValue(layoutName, out var sl)` し、見つからない場合 **空の `SearchCondition` (`ModuleName: ""`)** を返す。この後 `ListField.SetAdditionalConditionAsync` で `condition.ModuleName != ModuleName` で例外。
 
 **対策:** `SearchLayouts` に必ず **`""` キーで空の SearchGridLayoutDesign** を入れる。検索画面が要らないモジュールでも、最低限の空レイアウトを置く。
 
@@ -1162,7 +1162,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **症状:** 削除ボタンを押すと物理削除されて履歴が消える。論理削除フラグを立てる動作にしたい。
 
-**原因:** 単に `IsDeleted` のような任意のBoolean フィールドを作っても、CLB は物理削除を実行する。CLB の `SystemFieldNames.LogicalDelete` (= `"LogicalDelete"`) という**予約名**の Boolean フィールドが存在する場合に限り、`ModuleDataIOForDb` が `DELETE` を `UPDATE SET LogicalDelete = true` に置き換える。
+**原因:** 単に `IsDeleted` のような任意のBoolean フィールドを作っても、Elaphos は物理削除を実行する。Elaphos の `SystemFieldNames.LogicalDelete` (= `"LogicalDelete"`) という**予約名**の Boolean フィールドが存在する場合に限り、`ModuleDataIOForDb` が `DELETE` を `UPDATE SET LogicalDelete = true` に置き換える。
 
 **正しい設定:**
 
@@ -1178,7 +1178,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **自動動作:**
 - 削除ボタン → `UPDATE table SET logical_delete = 1 WHERE Id = ?`
-- 一覧表示で `LogicalDelete = false` のみフィルタ (CLB のデフォルト挙動)
+- 一覧表示で `LogicalDelete = false` のみフィルタ (Elaphos のデフォルト挙動)
 
 **他のシステム予約名と使うフィールド型 (`SystemFieldNames.cs`):**
 - `Id` - 主キー … `IdFieldDesign`
@@ -1192,7 +1192,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **論理削除フラグを管理画面で見たい場合の回避策:**
 
-`LogicalDelete` 予約名で動くモジュールは、フラグが立った行が自動で非表示になるので、削除済データを確認・復活させる管理画面が作れない。**別モジュールを同じ DbTable に対して定義**し、フラグの Field 名を **`LogicalDelete` 以外** (例: `DeletedFlag`) にすることで、CLB の自動論理削除フィルタを回避できる。
+`LogicalDelete` 予約名で動くモジュールは、フラグが立った行が自動で非表示になるので、削除済データを確認・復活させる管理画面が作れない。**別モジュールを同じ DbTable に対して定義**し、フラグの Field 名を **`LogicalDelete` 以外** (例: `DeletedFlag`) にすることで、Elaphos の自動論理削除フィルタを回避できる。
 
 ```json
 // 管理用モジュール (SoftDeleteItemAdmin.mod.json)
@@ -1232,10 +1232,10 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 ## 42. 楽観ロックは Field 名を `OptimisticLocking` にする + `IncrementVersion: true` (絶対常識)
 
-**症状:** OptimisticLockingFieldDesign を置いても CLB の自動楽観ロックが効かない (更新時の競合検出が動かない、Version カラムが自動更新されない)。
+**症状:** OptimisticLockingFieldDesign を置いても Elaphos の自動楽観ロックが効かない (更新時の競合検出が動かない、Version カラムが自動更新されない)。
 
 **原因 (両方が必須条件):**
-1. **`Name: "OptimisticLocking"` (システム予約名)** ― `SystemFieldNames.OptimisticLocking` で CLB がフィールドを認識する。Name が "Version" など別名だと、`ModuleDataIOForDb` がフィールドを見つけられず、SELECT に Version カラムが含まれず、UPDATE WHERE 句にも入らない (= 楽観ロックが効かない)
+1. **`Name: "OptimisticLocking"` (システム予約名)** ― `SystemFieldNames.OptimisticLocking` で Elaphos がフィールドを認識する。Name が "Version" など別名だと、`ModuleDataIOForDb` がフィールドを見つけられず、SELECT に Version カラムが含まれず、UPDATE WHERE 句にも入らない (= 楽観ロックが効かない)
 2. **`IncrementVersion: true`** ― デフォルト `false` だと PostgreSQL の `xmin` のような DB 側採番機構前提。SQLite/SQL Server/MySQL でアプリ側のバージョン管理が必要なら true を明示
 
 **正しい設定:**
@@ -1250,15 +1250,15 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **動作:** 更新時に `UPDATE ... SET Version = Version + 1 WHERE Id = ? AND Version = ?` の WHERE 句でバージョン照合し、影響行数 0 なら競合検出。
 
-**UI には出さない:** `OptimisticLocking` はシステム項目なので、ListLayout / DetailLayout のどちらにも入れない (`LogicalDelete` と同じ)。Fields 定義だけあれば CLB が自動で扱う。
+**UI には出さない:** `OptimisticLocking` はシステム項目なので、ListLayout / DetailLayout のどちらにも入れない (`LogicalDelete` と同じ)。Fields 定義だけあれば Elaphos が自動で扱う。
 
 **PostgreSQL 例外:** `xmin` カラム使用時は `IncrementVersion: false` のまま (DB が自動更新)。詳細は `Source/App/Designer.WpfApp/App.xaml.cs` の `DbColumnTransformHandler` で `xmin` 自動マッピングを参照。
 
 ---
 
-## 42-A. CLB のシステムフィールド一覧 (`SystemFieldNames.cs` で予約名定義)
+## 42-A. Elaphos のシステムフィールド一覧 (`SystemFieldNames.cs` で予約名定義)
 
-**Field の `Name` プロパティを以下の予約名にすると、CLB ランタイムが自動で特別な振る舞いを行う**。これら「システムフィールド」を知らずに任意の名前を付けると、本来意図した自動動作 (論理削除フィルタ・楽観ロック・遷移URL組立て等) が一切効かない。
+**Field の `Name` プロパティを以下の予約名にすると、Elaphos のランタイムが自動で特別な振る舞いを行う**。これら「システムフィールド」を知らずに任意の名前を付けると、本来意図した自動動作 (論理削除フィルタ・楽観ロック・遷移URL組立て等) が一切効かない。
 
 | 予約名 | フィールド型 | 自動動作 | UI 表示 |
 |---|---|---|---|
@@ -1276,7 +1276,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 - 別の名前 (例: `IsDeleted`, `Version`, `RecordId`) では **自動動作が一切効かない**
 - `Name` がシステム予約名、`DbColumn` は任意 (DB スキーマに合わせる)
 - Id 以外のシステムフィールド (`LogicalDelete`/`OptimisticLocking`) は **基本 UI 非表示**。ユーザーが触る必要がない裏側のフラグ
-- フラグを見たい/編集したい管理画面が必要な場合は、**別モジュールで Field 名を変える** (例: `LogicalDelete` → `DeletedFlag`)。これで CLB の自動動作を回避できる ([#41](#41-論理削除は-field-名を-logicaldelete-にする-システム予約名) の「管理用モジュールの推奨設定」)
+- フラグを見たい/編集したい管理画面が必要な場合は、**別モジュールで Field 名を変える** (例: `LogicalDelete` → `DeletedFlag`)。これで Elaphos の自動動作を回避できる ([#41](#41-論理削除は-field-名を-logicaldelete-にする-システム予約名) の「管理用モジュールの推奨設定」)
 
 詳細は `Source/Codeer.LowCode.Blazor/DesignLogic/SystemFieldNames.cs` 参照。
 
@@ -1342,7 +1342,7 @@ public bool CanDelete { get; set; } = true;   // デフォルト true
 
 **症状:** 一覧画面 (ListPage) で各行にチェックボックスを置いて、選択した行をボタンで一括削除/更新したい。`CanSelect: true` で行選択UIは出るが、それは「ハイライト」だけで一括処理ボタンとセットになっていない。
 
-**理由:** ListPage は CLB 内部で動的生成される `$List$ModuleName` モジュールに `ListPageList` / `ListPageSearch` / `ListPageSubmit` のシステムフィールドが入る構造で、**任意のボタンを追加できない**。一括処理 UI を作る場所がない。
+**理由:** ListPage は Elaphos 内部で動的生成される `$List$ModuleName` モジュールに `ListPageList` / `ListPageSearch` / `ListPageSubmit` のシステムフィールドが入る構造で、**任意のボタンを追加できない**。一括処理 UI を作る場所がない。
 
 **正しい構造:**
 
@@ -1418,7 +1418,7 @@ void DeleteSelected_OnClick()
 - `ListField.DeleteRow(row)` で内部リストから行を消し、`SubmitButton` で物理削除が DB に反映される
 - 同じ流れで「選択行に共通の値を一括セット」も書ける (`row.Name.Value = ...`)
 
-詳細は CLB のソース `Components/AppParts/Page/ListPageComponentVM.cs` と `Repository/Design/PageLink.cs` を参照。
+詳細は Elaphos のソース `Components/AppParts/Page/ListPageComponentVM.cs` と `Repository/Design/PageLink.cs` を参照。
 
 ---
 
@@ -1426,7 +1426,7 @@ void DeleteSelected_OnClick()
 
 **ルール (両立):**
 1. **`Id` フィールド (連番システム ID) は ListLayout/DetailLayout のどちらにも表示しない** — よほどの理由 (検索キー入力など) がない限り出さない
-2. **DB と繋がっているモジュール (DbTable / DataSourceName を持つもの) は `Id` (`IdFieldDesign`) のフィールド定義が必須** — Fields 配列に定義がないと CLB が「一覧画面から詳細画面に遷移する」動線を組まない (詳細遷移ボタンが出ない、URL `/Module/{id}` が作れない、`ListField.SearchCondition.Variable: "Id.Value"` も解決できない)
+2. **DB と繋がっているモジュール (DbTable / DataSourceName を持つもの) は `Id` (`IdFieldDesign`) のフィールド定義が必須** — Fields 配列に定義がないと Elaphos が「一覧画面から詳細画面に遷移する」動線を組まない (詳細遷移ボタンが出ない、URL `/Module/{id}` が作れない、`ListField.SearchCondition.Variable: "Id.Value"` も解決できない)
    - **DB と繋がらない表示専用モジュール** (`DbTable: ""` / `DataSourceName: ""`、ダイアログ・ダッシュボード等) は **Id 定義不要**。「どのデータを表示するか」の特定が要らないため
 
 **症状 (1 違反):**
@@ -1507,7 +1507,7 @@ void DeleteSelected_OnClick()
 
 **症状:** `OnSearchInitialization` 等の検索コンテキストのスクリプトで `Status.Value = "進行中"` のように書いても、検索条件に反映されず無視される。
 
-**原因:** 検索ページのフィールドは **検索専用プロパティ** で動いている。Detail/List ページ用の `.Value` とは別系統。CLB のソース (`Source/Codeer.LowCode.Blazor/OperatingModel/*Field.cs`) を見ると、各 Field クラスが `[ScriptMethodToProperty("SearchValue")]` 属性で SetSearchValueAsync を公開している。これが検索条件のセッター。
+**原因:** 検索ページのフィールドは **検索専用プロパティ** で動いている。Detail/List ページ用の `.Value` とは別系統。Elaphos のソース (`Source/Codeer.LowCode.Blazor/OperatingModel/*Field.cs`) を見ると、各 Field クラスが `[ScriptMethodToProperty("SearchValue")]` 属性で SetSearchValueAsync を公開している。これが検索条件のセッター。
 
 **Field 種類別の検索プロパティ一覧:**
 
@@ -1547,7 +1547,7 @@ void InitSearch()
 **OnSearchInitialization の発火条件:**
 
 `SearchLayoutDesign.OnSearchInitialization` に書いたスクリプトは、URL に `?initialize_search=true` がついている時だけ発火する。
-- サイドバー Link から飛んだ場合は CLB が自動でこのパラメータを付ける (`OnSearchInitialization` が空でない場合のみ)
+- サイドバー Link から飛んだ場合は Elaphos が自動でこのパラメータを付ける (`OnSearchInitialization` が空でない場合のみ)
 - 直接 URL を打ち込んだ場合は付かない → スクリプトは発火しない
 - そのため Playwright でテストするときも `https://localhost:7169/Main/MyModule?initialize_search=true` で叩く
 
@@ -1758,7 +1758,7 @@ SearchCondition の `FieldValueMatchCondition` / `FieldVariableMatchCondition` �
 
 `Id フィールドが存在しません` 等の例外で SQL 生成が失敗する (`SelectSqlCreator.CreateWhereValueCondition` 内で投げられる)。
 
-### CLB における Field と Variable の違い
+### Elaphos における Field と Variable の違い
 
 - **Field 名**: 例 `Id`, `Status`, `Email` — モジュール内の Field の論理名
 - **Variable**: 例 `Id.Value`, `Status.Value`, `LinkField.Email.Value` — 「実際に値が入っている場所」までを示すパス。**Field 名 + `.` + データクラスのメンバ名** で構成
@@ -1807,7 +1807,7 @@ void SelectedProject_OnSearchDataChanged()
 }
 ```
 
-Value が変わると CLB が連動先の候補をリアルタイムに取り直し、**候補から外れた子の SearchValue も自動でクリア**される (枠組みが全部やってくれる)。
+Value が変わると Elaphos が連動先の候補をリアルタイムに取り直し、**候補から外れた子の SearchValue も自動でクリア**される (枠組みが全部やってくれる)。
 
 **ポイント:**
 
@@ -1842,7 +1842,7 @@ Value が変わると CLB が連動先の候補をリアルタイムに取り直
 
 **症状:** アプリにアクセス (`/` を開く) すると、意図しないフレーム — 特に `UserReadCondition` で権限ゲートした管理フレーム (`AdminFrame` 等) — に着地してしまう。admin ユーザーだけ管理画面がホームになる、といった挙動。
 
-**原因:** どの PageFrame も `IsApplicationRoot: true` になっていない。`IsApplicationRoot` の C# 既定は **`false`** なので、新規に PageFrame を起こして立て忘れると、プロジェクト内に application root が 0 件になる。ルート URL の着地先が無いため、CLB は**アクセス可能な (UserReadCondition を満たす) 非 application-root フレームにフォールバック**する。admin は AdminFrame の条件にも一致するので、名前順等で AdminFrame が拾われて管理画面に着地する。
+**原因:** どの PageFrame も `IsApplicationRoot: true` になっていない。`IsApplicationRoot` の C# 既定は **`false`** なので、新規に PageFrame を起こして立て忘れると、プロジェクト内に application root が 0 件になる。ルート URL の着地先が無いため、Elaphos は**アクセス可能な (UserReadCondition を満たす) 非 application-root フレームにフォールバック**する。admin は AdminFrame の条件にも一致するので、名前順等で AdminFrame が拾われて管理画面に着地する。
 
 **正解:** **ルート URL で着地させたいフレーム (通常 `Main`) の `IsApplicationRoot` を `true` にする。** プロジェクトに最低 1 つは `true` が必須。補助フレーム (`AdminFrame` 等) は `false` のまま。
 
@@ -1866,7 +1866,7 @@ Value が変わると CLB が連動先の候補をリアルタイムに取り直
 
 **症状:** 受付番号のゼロ埋め等で `(cnt + 1).ToString("D3")` や `i.ToString("X")` と書くと、**実行時に**トーストで `... Format specifier was invalid.` が出て失敗する (designcheck は緑で素通り)。
 
-**原因:** CLB のスクリプトは**数値を `decimal` に統一して計算**する。`D` / `X` などの**整数専用書式は `decimal` に対して無効**なため、.NET の `decimal.ToString("D3")` が `FormatException` を投げる。`DateTime.ToString(...)` も含め、`ToString(書式)` に頼らないのが安全。
+**原因:** Elaphos のスクリプトは**数値を `decimal` に統一して計算**する。`D` / `X` などの**整数専用書式は `decimal` に対して無効**なため、.NET の `decimal.ToString("D3")` が `FormatException` を投げる。`DateTime.ToString(...)` も含め、`ToString(書式)` に頼らないのが安全。
 
 **正しい書き方 — 文字列補間の書式を使う** (内部で `string.Format` に委譲され動作する。[AIForDesigner/_specs/Scripts.md](AIForDesigner/_specs/Scripts.md) の文字列補間):
 
@@ -1894,17 +1894,17 @@ OrderNo.Value = "R" + today.ToString("yyMMdd") + "-" + (cnt + 1).ToString("D3");
 - **集計・件数は DB 側で 1 回** — `QueryField` で `GROUP BY` する ([AIForDesigner/_specs/QueryAndSql.md](AIForDesigner/_specs/QueryAndSql.md))。例: `SELECT status, COUNT(*) FROM repair_order GROUP BY status` の 1 クエリ。読み取り目的で `ExecuteSqlField` は使わない (`Standalone` の実行にはモジュールの書き込み権限が必要)。
 - **画面上の明細行の集計**は DB に行かず `Rows` を使う (#4 参照)。
 - **複数の独立した取得**は `BatchSearcher` で 1 往復に束ねる ([AIForDesigner/_specs/Scripts.md](AIForDesigner/_specs/Scripts.md) の BatchSearcher)。
-- これはフレームワーク非依存の一般原則 (N+1 を避ける) の CLB 版。詳細は [ScriptGuidelines.md](ScriptGuidelines.md) の「ModuleSearcher の正しい使い方 / 誤った用途」。
+- これはフレームワーク非依存の一般原則 (N+1 を避ける) の Elaphos 版。詳細は [ScriptGuidelines.md](ScriptGuidelines.md) の「ModuleSearcher の正しい使い方 / 誤った用途」。
 
 ## 57. 「ログインする人」(担当者 / 作成者 / 承認者) に並行する別マスタを reflex で作らない
 
 **症状:** 「担当者」マスタを新しく作ったが、担当者＝ログインする人＝既存の `AppUser` (認証ユーザー) と同一だった。同じ人を 2 テーブルで二重管理し、紐付けや整合で破綻する。
 
-**原因 / 正しい判断軸:** 新しいマスタを作る前に「**この概念はモデルに既に存在しないか**」を必ず問う。CLB の認証バリアントには既に `AppUser` (ログインユーザー) がある。担当者・作成者・更新者・承認者など「**ログインする人**」は `AppUser` を使う。
+**原因 / 正しい判断軸:** 新しいマスタを作る前に「**この概念はモデルに既に存在しないか**」を必ず問う。Elaphos の認証バリアントには既に `AppUser` (ログインユーザー) がある。担当者・作成者・更新者・承認者など「**ログインする人**」は `AppUser` を使う。
 
 **正解:**
 - 担当割当は `AppUser` への参照 (`LinkField` で `AppUser` を検索ピッカー、または `CurrentUser` 系) にする。reflex で新マスタを並行に作らない。
-- 作成者・更新者は予約名 `Creator` / `Updater` で CLB が自動セット (#42-A / [ScriptGuidelines.md](ScriptGuidelines.md) の予約名フィールド)。スクリプトで代入しない。
+- 作成者・更新者は予約名 `Creator` / `Updater` で Elaphos が自動セット (#42-A / [ScriptGuidelines.md](ScriptGuidelines.md) の予約名フィールド)。スクリプトで代入しない。
 - 既存資産 (テーブル / 認証基盤) を見つけたら、自分の設計と**重複を照合してからモデルを確定**する。「気づいたが後回し」で橋渡し列を生やして継ぎ足さない。
 
 ## 58. サマリー行・セル結合を設定したのに表示されない

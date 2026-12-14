@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Codeer.LowCode.Blazor のフィールド/ページ用 Selenium ドライバ (PageObject が使う) -->
+    <!-- Elaphos のフィールド/ページ用 Selenium ドライバ (PageObject が使う) -->
     <PackageReference Include="Codeer.LowCode.Blazor.SeleniumDrivers" Version="0.29.0" />
     <PackageReference Include="Codeer.LowCode.Blazor.Extras.SeleniumDrivers" Version="0.1.0" />
     <PackageReference Include="Codeer.LowCode.Bindings.Blazor-ApexCharts.SeleniumDrivers" Version="0.1.0" />

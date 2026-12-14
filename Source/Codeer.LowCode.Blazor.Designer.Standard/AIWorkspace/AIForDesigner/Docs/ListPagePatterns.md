@@ -4,7 +4,7 @@
 
 ## 用語
 
-- **自動一覧ページ** : PageFrame Link で `ModulePageType: "Auto"` を指定すると、CLB が「検索フォーム → 一覧 → 行クリックで詳細」の 3 画面を自動生成する。Module の `SearchLayouts` / `ListLayouts` / `DetailLayouts` を組み合わせて成り立つ。
+- **自動一覧ページ** : PageFrame Link で `ModulePageType: "Auto"` を指定すると、Elaphos が「検索フォーム → 一覧 → 行クリックで詳細」の 3 画面を自動生成する。Module の `SearchLayouts` / `ListLayouts` / `DetailLayouts` を組み合わせて成り立つ。
 - **ListPageDesign** : Link の `ListPageDesign` で挙動を細かく制御 (検索レイアウト切替、Excel 入出力、行操作 UI 等)。
 
 ## 共通の落とし穴

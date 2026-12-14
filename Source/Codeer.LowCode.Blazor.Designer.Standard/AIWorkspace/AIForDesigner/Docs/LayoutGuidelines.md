@@ -409,7 +409,7 @@ DetailListField（明細リスト）の子モジュールの DetailLayout では
 
 ## ListLayout - Id 列を Elements に入れない (慣行)
 
-`IdFieldDesign` の `Id` フィールドは **ListLayout の Elements に入れない**のが CLB の慣行。Id を入れると空セルが描画されてしまう (IdField は UI 上で値を出さない仕様)。
+`IdFieldDesign` の `Id` フィールドは **ListLayout の Elements に入れない**のが Elaphos の慣行。Id を入れると空セルが描画されてしまう (IdField は UI 上で値を出さない仕様)。
 
 行番号が欲しいときは `ListNumberFieldDesign` を Fields に追加し、ListLayout の先頭列に置く。
 

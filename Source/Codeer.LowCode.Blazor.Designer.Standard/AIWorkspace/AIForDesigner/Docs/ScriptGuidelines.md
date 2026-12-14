@@ -6,7 +6,7 @@ Claude Code でスクリプト (`.mod.cs`) を作成する際の規約・注意�
 
 ## 大前提: スクリプトは「インタプリタ実行」で、コンパイル済み C# より桁違いに遅い
 
-CLB のスクリプトは C# ライクな構文だが、**ビルドして機械語（IL）になるわけではない**。実行時に構文木を解釈しながら1ノードずつ評価し、フィールド・メソッドへのアクセスは毎回リフレクションで解決する**ツリーウォーク型インタプリタ**（WebAssembly でも動かすためこの方式）。そのため:
+Elaphos のスクリプトは C# ライクな構文だが、**ビルドして機械語（IL）になるわけではない**。実行時に構文木を解釈しながら1ノードずつ評価し、フィールド・メソッドへのアクセスは毎回リフレクションで解決する**ツリーウォーク型インタプリタ**（WebAssembly でも動かすためこの方式）。そのため:
 
 - **1 命令あたりのオーバーヘッドが通常の C# より大きい**（体感で桁違い）。同じ式でも、ループで N 回評価すればインタプリタのコストが N 倍かかる。
 - **重いのは I/O（DB / 通信）だけではない**。`Field.Value` の読み書き・メソッド呼び出し・プロパティアクセスといった「普通の C# なら一瞬」の操作も、大量に回すと遅い。
@@ -220,13 +220,13 @@ decimal totalCache;
 ## 予約名フィールド (`Creator` / `CreatedAt` / `Updater` / `UpdatedAt`) はスクリプトで代入しない
 
 `SystemFieldNames` 予約名 (`Creator` / `CreatedAt` / `Updater` / `UpdatedAt`) のフィールドは、
-**CLB の保存処理 (Submit) で自動的に値が入る** — `Creator`/`Updater` には現在ユーザーの Id、
+**Elaphos の保存処理 (Submit) で自動的に値が入る** — `Creator`/`Updater` には現在ユーザーの Id、
 `CreatedAt`/`UpdatedAt` には現在時刻がセットされる。
 
 したがってスクリプトの初期化処理で以下のように代入する**必要はない**:
 
 ```csharp
-// NG (冗長): CLB が自動でセットするので不要
+// NG (冗長): Elaphos が自動でセットするので不要
 void OnAfterInitialization()
 {
     if (!IsNewData) return;
@@ -254,7 +254,7 @@ void OnAfterInitialization()
 
 ### UI 上の扱い: 編集入力として出さない
 
-`CreatedAt` / `UpdatedAt` / `Creator` / `Updater` は CLB が自動でセットする項目なので、**編集フォームに入力欄として置かない**。出すなら読み取り専用表示（DetailLayout の列に `"IsViewOnly": true`）か、一覧 (List) の列のみにする。
+`CreatedAt` / `UpdatedAt` / `Creator` / `Updater` は Elaphos が自動でセットする項目なので、**編集フォームに入力欄として置かない**。出すなら読み取り専用表示（DetailLayout の列に `"IsViewOnly": true`）か、一覧 (List) の列のみにする。
 
 `IsUpdateProtected: true` を付けても**更新時に上書きしないだけ**で、新規作成時の手入力も UI 上の編集も防げない。「自動で入る項目をユーザーが触れてしまう」矛盾を避けるには `IsViewOnly` で表示専用にすること。読み取り専用の作り方は [LayoutGuidelines.md](LayoutGuidelines.md) の「読み取り専用・計算結果フィールドの正攻法」を参照。
 
@@ -483,7 +483,7 @@ void Items_OnDataChanged()
 
 ## 式メソッド / 複数引数ラムダは使えない
 
-CLB スクリプトインタプリタは C# の以下を**サポートしない**。ロード時に「不正な構文です」エラーになる。
+Elaphos のスクリプトインタプリタは C# の以下を**サポートしない**。ロード時に「不正な構文です」エラーになる。
 
 ```csharp
 // NG: 式メソッド (expression-bodied method)
@@ -714,7 +714,7 @@ void Approve_OnClick()
 
 ## 名前付き引数 (`name: value`) は使えない
 
-CLB のスクリプトインタプリタは C# の **名前付き引数構文をサポートしない**。引数は必ず**位置引数で渡す**こと。
+Elaphos のスクリプトインタプリタは C# の **名前付き引数構文をサポートしない**。引数は必ず**位置引数で渡す**こと。
 
 ```csharp
 // NG: ロード時に "isDefault: 不正なシンタックスです" エラー
@@ -765,7 +765,7 @@ void SaveButton_OnClick()
 
 ### ローディングインジケータの抑制
 
-`Module.Submit()` / `Module.Reload()` は内部で HTTP 通信するため、CLB 標準では即座にローディングオーバーレイ (中央に「Loading」スピナー) が表示される。瞬時に完了する処理 (SQLite ローカル等) では「一瞬チラつく」だけになりうっとうしい。
+`Module.Submit()` / `Module.Reload()` は内部で HTTP 通信するため、Elaphos 標準では即座にローディングオーバーレイ (中央に「Loading」スピナー) が表示される。瞬時に完了する処理 (SQLite ローカル等) では「一瞬チラつく」だけになりうっとうしい。
 
 `LoadingService.StartLoading(int delayMs)` で **N ms 以上かかった場合のみインジケータを出す** スコープを張れる:
 

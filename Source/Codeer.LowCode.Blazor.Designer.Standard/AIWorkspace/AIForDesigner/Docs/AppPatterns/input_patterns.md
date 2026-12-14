@@ -8,7 +8,7 @@
 
 <!-- 画像参照: Manual の Image/web/patterns/input_validation.png (ここではコメントアウト) -->
 
-フィールドの `IsRequired: true` で必須入力、`OnValidateInput` スクリプトで独自検証を追加。検証 NG なら `SetError(message)` を呼んで赤枠 + エラーメッセージを表示。Submit 時は CLB が自動で全フィールドの検証を走らせる。
+フィールドの `IsRequired: true` で必須入力、`OnValidateInput` スクリプトで独自検証を追加。検証 NG なら `SetError(message)` を呼んで赤枠 + エラーメッセージを表示。Submit 時は Elaphos が自動で全フィールドの検証を走らせる。
 
 **標準パターン集の対応**: サイドバー **`入力UX/入力検証 → `ValidationSample``**
 
@@ -49,7 +49,7 @@
 
 <!-- 画像参照: Manual の Image/web/patterns/input_default.png (ここではコメントアウト) -->
 
-新規作成時に `OnAfterInitialization` で `Field.Value = DateTime.Now` / `CurrentUser.Id.Value` などを入れる。または `DefaultValueAttribute` 系で宣言的に。CLB の予約名 `Creator` / `CreatedAt` は CLB 自動セットなので別途代入不要。
+新規作成時に `OnAfterInitialization` で `Field.Value = DateTime.Now` / `CurrentUser.Id.Value` などを入れる。または `DefaultValueAttribute` 系で宣言的に。Elaphos の予約名 `Creator` / `CreatedAt` は Elaphos が自動セットなので別途代入不要。
 
 **標準パターン集の対応**: サイドバー **`入力UX/既定値 → `DefaultValueSample``**
 
