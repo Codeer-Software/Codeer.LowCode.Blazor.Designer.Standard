@@ -11,9 +11,9 @@
 
         <!-- OSS / NuGet パッケージ (MIT)。 -->
         <PackageId>Codeer.LowCode.Blazor.Designer.Standard</PackageId>
-        <Version>0.9.0</Version>
+        <Version>0.9.1</Version>
         <PackageIcon>IconNuget.png</PackageIcon>
-        <PackageReleaseNotes>Rebranded as Elaphos (package IDs and namespaces are unchanged). New logo in the project templates.</PackageReleaseNotes>
+        <PackageReleaseNotes>Updated dependency package versions.</PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <Company>Codeer Software</Company>
@@ -42,8 +42,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Codeer.LowCode.Blazor.Designer" Version="1.3.27" />
+        <PackageReference Include="Codeer.LowCode.Blazor.Designer" Version="1.4.1" />
         <PackageReference Include="Microsoft.Extensions.AI" Version="10.7.0" />
+        <PackageReference Include="System.Text.Json" Version="10.0.16" />
         <!-- ExcelCheatSheet 用 -->
         <PackageReference Include="ClosedXML" Version="0.105.0" />
         <!-- ExcelCheatSheet のスクリプト変数抽出用 (Codeer.LowCode.Blazor と同じ版) -->

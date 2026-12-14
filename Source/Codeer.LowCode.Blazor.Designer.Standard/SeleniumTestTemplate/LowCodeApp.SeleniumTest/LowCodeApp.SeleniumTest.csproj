@@ -27,7 +27,7 @@
     <PackageReference Include="Codeer.LowCode.Bindings.Blazor-ApexCharts.SeleniumDrivers" Version="0.1.0" />
     <PackageReference Include="Selenium.StandardControls" Version="0.61.0" />
     <!-- テストデータ (DataManager): 本体と同じマルチ DB アクセス層 -->
-    <PackageReference Include="Codeer.LowCode.Blazor.DbAccess" Version="0.1.0" />
+    <PackageReference Include="Codeer.LowCode.Blazor.DbAccess" Version="0.3.1" />
     <PackageReference Include="Dapper" Version="2.1.35" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
