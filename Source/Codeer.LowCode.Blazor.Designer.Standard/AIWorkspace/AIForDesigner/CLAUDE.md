@@ -167,7 +167,7 @@ DDL (CREATE / ALTER / DROP) は実行されるが `recordsAffected` は `-1` か
 - 標準テンプレート (空のプロジェクト / 空のプロジェクト（認証なし WPF/WinForms） / 入門サンプル / 標準パターン集 / 在庫管理 / SFA / プロジェクト管理) はローカル SQLite なので最初から `true`
 - 接続先が不明・本番 DB を指しうるプロジェクトでは `false` のままにして CLI からの実行を防ぐ
 
-> **注意 (重要)**: このコマンドはプロジェクトの接続文字列で DB に**接続して実際に SQL を実行する**。書き込み・削除・スキーマ変更も含み、明示トランザクションを張らない (autocommit) ので即時反映される。読み取り専用モードは無く、実行できる範囲は接続ユーザーの権限次第。`designer.settings.Development.json` が**本番 DB を指している可能性**もあるため、接続先を確認してから使うこと。スキーマを変更した場合、起動中のデザイナ/サーバには列定義のキャッシュのため**再起動するまで反映されない**。
+> **注意 (重要)**: このコマンドはプロジェクトの接続文字列で DB に**接続して実際に SQL を実行する**。書き込み・削除・スキーマ変更も含み、明示トランザクションを張らない (autocommit) ので即時反映される。読み取り専用モードは無く、実行できる範囲は接続ユーザーの権限次第。`designer.settings.Development.json` が**本番 DB を指している可能性**もあるため、接続先を確認してから使うこと。スキーマを変更したら、そのあと `deploy` する（サーバーはデザインを読み直すときに列定義のキャッシュを捨てる。サーバーの再起動は要らない）。起動中のデザイナには、列定義のキャッシュのため再起動するまで反映されない。
 
 ### デザイナ exe のパス
 
@@ -402,7 +402,7 @@ field-catalog と同じ扱い: **出力先は `AIForDesigner/_script_catalog.md`
 | [Docs/DatabaseGuidelines.md](Docs/DatabaseGuidelines.md) | テーブル作成時の規約（主キー、命名規則、型対応） |
 | [AIForDesigner/_specs/BorderStyleGuide.md](AIForDesigner/_specs/BorderStyleGuide.md) | カラム枠線（BorderStyle）の設定方法、罫線重複回避ルール、検索グリッドのカード化 |
 | [AIForDesigner/_specs/JsonAbstractTypeFullName.md](AIForDesigner/_specs/JsonAbstractTypeFullName.md) | JsonAbstract 継承クラスの TypeFullName 一覧・チェックリスト（Field型/Layout型/Match条件/値型） |
-| [Docs/BrowserTestGuide.md](Docs/BrowserTestGuide.md) | 動作確認の手順（開発サーバーの起動、CLI `deploy` での反映、Playwright のセットアップ・ログイン・スクショと DOM 検証、WASM 初期化待機、変更種別ごとの再起動要否） |
+| [Docs/BrowserTestGuide.md](Docs/BrowserTestGuide.md) | 動作確認の手順（開発サーバーの起動、CLI `deploy` での反映、Playwright のセットアップ・ログイン・スクショと DOM 検証、WASM 初期化待機、変更の反映のしかた） |
 
 ### アプリ作成パターン集 (Docs/AppPatterns/)
 

@@ -15,7 +15,7 @@ dotnet run --project <ホストのルート>/Source/LowCodeApp.Server --launch-p
 ```
 
   （Starter リポジトリそのものでは `Source/Hosts/Cookie/LowCodeApp.Server`）。URL に応答が返るまで待つ（起動に 10〜20 秒）。ホストが同居していない（起動方法が分からない）ときだけ URL をユーザーに聞く
-- 自分で起動したサーバーは、`*.mod.cs` / スキーマ変更のときは止めて起動し直し、作業の終わりに止める。Claude Code はバックグラウンドタスクの停止で止まる。それ以外のエージェントは起動時にプロセス Id を控え（`$p = Start-Process dotnet -ArgumentList 'run','--project','<ホストのルート>/Source/LowCodeApp.Server','--launch-profile','https' -PassThru; $p.Id`）、終わりに子プロセスごと止める（`Get-CimInstance Win32_Process -Filter "ParentProcessId=<Id>" | ForEach-Object { Stop-Process -Id $_.ProcessId }; Stop-Process -Id <Id>`）。**ユーザーが起動しているサーバーは勝手に止めない**。再起動が必要ならその旨を伝える
+- 自分で起動したサーバーは、作業の終わりに止める（デザインの変更では止めない。2 の表）。Claude Code はバックグラウンドタスクの停止で止まる。それ以外のエージェントは起動時にプロセス Id を控え（`$p = Start-Process dotnet -ArgumentList 'run','--project','<ホストのルート>/Source/LowCodeApp.Server','--launch-profile','https' -PassThru; $p.Id`）、終わりに子プロセスごと止める（`Get-CimInstance Win32_Process -Filter "ParentProcessId=<Id>" | ForEach-Object { Stop-Process -Id $_.ProcessId }; Stop-Process -Id <Id>`）。**ユーザーが起動しているサーバーは勝手に止めない**。ホストの C# を変えて再起動が必要になったら、その旨を伝える
 - 標準テンプレートから作ったデザインは Cookie 認証付き。初期ユーザーは `admin` / `admin`（テンプレートの SQLite に入っている）
 
 ## 2. 自分の編集を反映する（deploy）
@@ -32,9 +32,12 @@ dotnet run --project <ホストのルート>/Source/LowCodeApp.Server --launch-p
 
 | 変更内容 | 反映に必要なこと |
 |---|---|
-| `*.mod.json` / `*.frm.json` / `*.sql` / `Resources/`（`app.css` 含む）などのデザインファイル | `deploy` だけ（ホットリロードで反映。サーバー再起動不要） |
-| C# スクリプト `*.mod.cs` | `deploy` + **サーバー再起動** |
-| テーブル定義（DDL）の変更 | **サーバー再起動**（列定義をキャッシュしている） |
+| `*.mod.json` / `*.frm.json` / `*.sql` / `Resources/`（`app.css` 含む）などのデザインファイル | `deploy` だけ |
+| C# スクリプト `*.mod.cs` | `deploy` だけ（スクリプトもデザインの一部） |
+| テーブル定義（DDL）の変更 | 変更のあとに `deploy`（サーバーはデザインを読み直すときに列定義のキャッシュを捨てる。デザインを変えていなくても `deploy` し直せばよい） |
+| ホストの C#（`LowCodeApp.Server` など）の変更 | ビルドし直して**サーバー再起動**。再起動が要るのはこのときだけ |
+
+**デザインの変更でサーバーやデザイナを再起動しない。** サーバーは配置された `App.zip` が差し替わると、次の要求から新しいデザインを読む。デザイナはプロジェクトのフォルダを見ていて、外から書いたファイルを読み直す。開いているブラウザは古いデザインを持っているので、読み込み直す（ホットリロードが有効なら自動で読み直される）。動いているものを止めると、ユーザーが見ている画面が切れ、起動後の最初の読み出しをやり直すことになる。
 
 ## 3. Playwright のセットアップ（初回のみ）
 

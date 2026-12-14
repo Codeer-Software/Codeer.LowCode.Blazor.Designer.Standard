@@ -1555,7 +1555,7 @@ void InitSearch()
 
 ## 47. PageFrame の Link / Module 等の複雑 JSON を Python で「ゼロから書き起こさない」 (致命的)
 
-**症状:** Python スクリプトで `Link` を辞書リテラルから組み立てて `PageFrame.frm.json` に書き戻したら、**サイドバーが完全に消失して画面が真っ白**。ナビゲーション全滅で、サーバを再起動するまで何も操作できなくなる。
+**症状:** Python スクリプトで `Link` を辞書リテラルから組み立てて `PageFrame.frm.json` に書き戻したら、**サイドバーが完全に消失して画面が真っ白**。ナビゲーション全滅で、何も操作できなくなる。
 
 **原因:** PageFrame の `Link` は `ListPageDesign` / `DetailPageDesign` / `ListFieldDesign` / `SearchCondition` などが何段にも入れ子になっており、各レベルに必須プロパティが多数ある。デフォルト値が C# 側の `= ` 初期化に依存しているプロパティ (`IsStriped`, `IconType`, `HideTitle`, `CanCustomizeColumns`, `ApplyBackgroundToBoxInput`, `OnDoubleClickRow`, `OnValidateInput` 等) を **1 つでも欠落させると、JSON デシリアライズが NRE で失敗 → PageFrame 自体が読み込めない → サイドバー全滅** という連鎖が起きる。
 

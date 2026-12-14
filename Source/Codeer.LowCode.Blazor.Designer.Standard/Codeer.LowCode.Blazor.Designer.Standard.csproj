@@ -11,8 +11,8 @@
 
         <!-- OSS / NuGet パッケージ (MIT)。 -->
         <PackageId>Codeer.LowCode.Blazor.Designer.Standard</PackageId>
-        <Version>0.8.35</Version>
-        <PackageReleaseNotes>AI workspace: guidance for the build-time license error (CLB0001).</PackageReleaseNotes>
+        <Version>0.8.36</Version>
+        <PackageReleaseNotes>AI workspace: design changes (scripts and schema included) take effect by deploy without restarting the server.</PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <Company>Codeer Software</Company>

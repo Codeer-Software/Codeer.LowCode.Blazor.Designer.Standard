@@ -120,4 +120,4 @@ CREATE TABLE Order (
 );
 ```
 
-**スキーマ変更後はサーバ再起動が必須**: `DbAccessor._dbTableDefinitionCache` は static で列定義を保持するため、ALTER TABLE / DROP-CREATE しても HotReload では反映されない。
+**スキーマ変更後は `deploy` し直す（サーバーの再起動は要らない）**: サーバーは列定義をキャッシュしていて、ALTER TABLE / DROP-CREATE しただけでは古い列定義のまま動く。配置された `App.zip` が差し替わるとデザインを読み直し、そのとき列定義のキャッシュも捨てるので、スキーマを変えたあとに `deploy` する（デザインを変えていなくても `deploy` し直せばよい）。
